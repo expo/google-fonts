@@ -23,7 +23,13 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Install ImageMagick
-        uses: mfinelli/setup-imagemagick@v8
+        run: |
+          sudo apt-get install -y --no-install-recommends imagemagick
+          # Debian/Ubuntu ship the binary as magick-im7.q16; the generator calls `magick`.
+          if ! command -v magick >/dev/null; then
+            sudo ln -s "$(command -v magick-im7.q16)" /usr/local/bin/magick
+          fi
+          magick -version
 
       - name: Sync changes
         id: sync-packages
