@@ -23,7 +23,9 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Install ImageMagick
-        uses: mfinelli/setup-imagemagick@v8
+        run: |
+          sudo NEEDRESTART_SUSPEND=1 apt-get install -y --no-install-recommends imagemagick
+          magick -version
 
       - name: Sync changes
         id: sync-packages
